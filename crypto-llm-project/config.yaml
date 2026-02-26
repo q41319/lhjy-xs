@@ -1,0 +1,41 @@
+# 专业交易大模型训练配置
+# 使用方法: python train_trade_llm.py --config config.yaml
+
+# 模型配置
+model:
+  name: "Qwen/Qwen3-4B-Base"
+  max_seq_length: 2048
+  
+# LoRA配置
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0
+
+# 训练配置
+training:
+  batch_size: 4
+  learning_rate: 2e-4
+  epochs: 3
+  warmup_steps: 100
+  gradient_accumulation_steps: 4
+
+# 量化配置
+quantize:
+  method: "Q4_K_M"  # 可选: Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K
+
+# 数据配置
+data:
+  num_samples: 1000
+  prompts_file: null  # null使用内置提示词
+  
+# 输出配置
+output:
+  dir: "./qwen3-trade-model"
+
+# 跳过阶段
+skip:
+  data_gen: false
+  sft: false
+  rl: true  # TradeMaster可选
+  quantize: false

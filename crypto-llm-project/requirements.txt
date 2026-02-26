@@ -1,0 +1,19 @@
+# 训练依赖
+unsloth>=0.2.0
+transformers>=4.40.0
+trl>=0.8.0
+accelerate>=0.30.0
+bitsandbytes>=0.42.0
+datasets>=2.18.0
+torch>=2.0.0
+requests>=2.31.0
+
+# RL训练
+stable-baselines3>=2.0.0
+gymnasium>=0.29.0
+
+# 量化
+llama-cpp-python>=0.2.0
+
+# 可选
+trademaster>=0.1.0  # 如需使用TradeMaster环境
